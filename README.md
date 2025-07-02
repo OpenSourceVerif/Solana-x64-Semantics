@@ -4,6 +4,7 @@
 - [x] move `nth` to `nth_error` 
 - [ ] semantics validation: check the consistency between our semantic model and the real-world hardare
 - [ ] encode proof: complete the encode-decode proof
+- [ ] fix sib encoding (to exclude rsp and r12) 
 
 # How to install
 - [Isabelle/HOL 2024](https://isabelle.in.tum.de/) (please set your PATH with e.g. `/YOUR-PATH/Isabelle2024`)

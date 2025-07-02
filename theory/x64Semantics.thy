@@ -339,10 +339,10 @@ definition exec_instr :: "instruction \<Rightarrow> u64 \<Rightarrow> regset \<R
   Pcmpq_ri  r1 n  \<Rightarrow> Next (nextinstr sz (compare_longs (rs (IR r1)) (Vlong (ucast n)) rs)) m  |
 
   Pjcc      t d   \<Rightarrow> (case eval_testcond t rs of
-                               Some b  \<Rightarrow>if b then Next (nextinstr (scast d) rs) m
+                               Some b  \<Rightarrow>if b then Next (nextinstr ((scast d)+ sz)  rs) m
                                          else      Next (nextinstr sz rs) m|
                                None    \<Rightarrow> Stuck)|
-  Pjmp      d     \<Rightarrow> Next (nextinstr (scast d) rs) m |
+  Pjmp      d     \<Rightarrow> Next (nextinstr ((scast d)+ sz) rs) m |
   Pcall_r   r1    \<Rightarrow> exec_call sz M64 m rs (rs (IR r1))|
   Pcall_i   d     \<Rightarrow> exec_call sz M64 m rs (Vlong (scast d))|
   Pret            \<Rightarrow> exec_ret  sz M64 m rs|  \<comment>\<open> In 64-bit mode, the default operation size of near returns is the stack-address size, i.e., 64 bits.

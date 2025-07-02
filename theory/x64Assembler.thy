@@ -830,6 +830,7 @@ fun x64_encode :: "instruction \<Rightarrow> x64_bin option" where
     let (op::u8) = bitfield_insert 0 3 0xc8 (u8_of_ireg rd) in
       Some [rex, ex, op] |
   \<comment> \<open> P2881 `LEA: Load Effective Address: in qwordregister `  -> `0100 1RXB : 1000 1101 : mod qwordreg r/m` \<close>
+   \<comment> \<open>we currently ignore the fact that rsp and r12 require sib encoding \<close>
   Pleaq rd a \<Rightarrow>(
     case a of Addrmode (Some rb) None dis \<Rightarrow>(
       let (rex:: u8) = (construct_rex_to_u8  \<comment> \<open> `100B` \<close>
@@ -1051,7 +1052,7 @@ fun x64_assemble :: "x64_asm \<Rightarrow> x64_bin option" where
   )
 )"
 
-(*value "x64_encode (Pcqo)"*)
+value "x64_encode (Pleaq RBX (Addrmode None None 0))"
 
 (*value "x64_encode (Pmovq_rr RAX RBX)"
 value "x64_encode (Paddq_rr RAX RBX)"
