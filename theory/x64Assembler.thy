@@ -1052,11 +1052,12 @@ fun x64_assemble :: "x64_asm \<Rightarrow> x64_bin option" where
   )
 )"
 
-value "x64_encode (Pleaq RBX (Addrmode None None 0))"
 
+value "x64_encode (Paddq_rr RAX RBX)" 
 (*value "x64_encode (Pmovq_rr RAX RBX)"
 value "x64_encode (Paddq_rr RAX RBX)"
-value "x64_encode (Paddl_rr RDI RCX)"*)
+value "x64_encode (Paddl_rr RDI RCX)"
+value "x64_encode (Pleaq RBX (Addrmode None None 0))"*)
 
 (*
 definition x64_encode :: "instruction \<Rightarrow> x64_bin \<Rightarrow> x64_bin option" where
