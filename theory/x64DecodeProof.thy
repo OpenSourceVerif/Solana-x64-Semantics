@@ -1762,7 +1762,31 @@ lemma x64_encode_decode_consistency:
       apply (simp add: x64_decode_def rex_simp modsib_simp nat_simp add.commute)
       by (simp add: bitfield_insert_def)
     done
+  subgoal for dst imm
+    \<comment> \<open> Prolw_ri \<close> 
+    apply (erule conjE)+
+    apply ((erule case_optionE), simp)+
+    subgoal for  v2 v1 v0
+      apply (simp add: x64_decode_def rex_simp modsib_simp nat_simp add.commute)
+      done
+    done
+  subgoal for dst imm
+    \<comment> \<open> Prolw_ri \<close> 
+    apply (erule conjE)+
+    apply ((erule case_optionE), simp)+
+    subgoal for  v2 v1 v0
+      apply (simp add: x64_decode_def rex_simp modsib_simp nat_simp add.commute)
+      done
+    done
 
+  subgoal for dst imm
+    \<comment> \<open> Prolq_ri \<close>
+    apply (erule conjE)+
+    apply ((erule case_optionE), simp)+
+    subgoal for v3 v2 v1 v0
+      apply (simp add: x64_decode_def rex_simp modsib_simp nat_simp add.commute)
+      done
+    done
 
   subgoal for dst
     \<comment> \<open> Pbswapl \<close> 

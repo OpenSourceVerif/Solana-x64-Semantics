@@ -201,10 +201,8 @@ lemma x64_encode_x64_decode_other_x64_decode_op_0x0f_0: "
     apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
     subgoal
       by linarith
-    apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
-    subgoal
-      by linarith
     done
+
 
 lemma x64_encode_x64_decode_other_x64_decode_op_0x0f_1: "
   xpc1 + sz1 \<le> xpc \<or> xpc + sz \<le> xpc1 \<Longrightarrow> length u8_list = sz \<Longrightarrow>
