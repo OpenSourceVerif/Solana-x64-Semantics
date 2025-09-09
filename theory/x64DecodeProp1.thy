@@ -210,14 +210,10 @@ lemma x64_encode_x64_decode_other_x64_decode_op_0x0f_1: "
   x64_decode_op_0x0f xpc1 l = Some (sz1, ins1) \<Longrightarrow> x64_decode_op_0x0f xpc1 l1 = Some (sz1, ins1)"
   apply (simp add: x64_decode_op_0x0f_def)
   apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
-  subgoal for op
-    apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
-    done
-
-  apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
   subgoal for op dst
     apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
     done
+
   apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
   subgoal for op reg t src dst
     apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
@@ -367,6 +363,11 @@ lemma x64_encode_x64_decode_other_x64_decode_op_not_rex_1: "
     apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" i2]; simp?; linarith?)
     apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+4" i3]; simp?; linarith?)
     apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+5" i4]; simp?; linarith?)
+    done
+  apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
+  subgoal for reg imm dst
+    apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" reg]; simp?; linarith?)
+    apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" imm]; simp?; linarith?)
     done
   apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
   subgoal for reg imm dst
@@ -829,6 +830,13 @@ lemma x64_encode_x64_decode_other:
               apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" reg]; simp?; linarith?)
               apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
               done
+            apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
+            subgoal for dst
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 xpc1 h]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" reg]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
+              done
             done
 
           apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
@@ -1238,6 +1246,13 @@ lemma x64_encode_x64_decode_other:
               apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" reg]; simp?; linarith?)
               apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
               done
+            apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
+            subgoal for dst
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 xpc1 h]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" reg]; simp?; linarith?)
+              apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
+              done
             done
 
           apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
@@ -1601,6 +1616,13 @@ lemma x64_encode_x64_decode_other:
               apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
               done
             subgoal for imm
+              apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
+              subgoal for dst
+                apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 xpc1 h]; simp?; linarith?)
+                apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+1" op]; simp?; linarith?)
+                apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+2" reg]; simp?; linarith?)
+                apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 "xpc1+3" imm]; simp?; linarith?)
+                done
               apply ((erule case_option_eq_NE; simp?) | (erule ifE; erule conjE; simp))+
               subgoal for dst
                 apply (subst x64_bin_update_nth_error_other [of sz l xpc u8_list l1 xpc1 h]; simp?; linarith?)

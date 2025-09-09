@@ -159,13 +159,20 @@ lemma bitfield_extract_0_3_3_eq :"
   apply (simp add: bitfield_extract_split_eq)
   done
 
-lemma "m + n \<le> LENGTH('a) \<Longrightarrow>
-  (2 ^ n - 1 << m) >> m = ((2 ^ n - 1)::'a :: len word)"
 
+lemma pow2_lsh_rsh_eq: "m + n \<le> LENGTH('a) \<Longrightarrow>
+  (2 ^ n - 1 << m) >> m = ((2 ^ n - 1)::'a :: len word)"
+  apply (simp add: bit_eq_iff)
+  apply (simp add: bit_simps)
+  by (meson add_leE bit_imp_le_length bit_power_k_minus_1_lt nat_add_left_cancel_less)
+
+(*
 lemma "
   m + n \<le> LENGTH('a) \<Longrightarrow>
   bitfield_extract m n (bitfield_insert m n k v) =
   bitfield_extract 0 n (v::'a :: len word)"
-  apply (simp add: bitfield_extract_def bitfield_insert_def)
+  apply (simp add: bitfield_extract_def bitfield_insert_def) 
+  apply (simp add: pow2_lsh_rsh_eq)
+  apply simp *)
 
 end

@@ -121,7 +121,7 @@ lemma list_in_list_x64_decode_op_0x0f_prop: "list_in_list l_bin pc l \<Longright
   apply (simp add: x64_decode_op_0x0f_def)
   apply (cases "nth_error l_bin (Suc n)"; simp)
   apply (frule list_in_list_nth_error [of _ _ _ "Suc n" _], assumption, simp)
-  subgoal for op apply (cases "op = 49"; simp)
+  subgoal for op (*apply (cases "op = 49"; simp) *)
     apply (cases "bitfield_extract 3 5 op = 25"; simp)
     apply (cases "bitfield_extract 4 4 op = 4"; simp)
     subgoal
